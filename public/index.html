@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Relay · Local team rooms</title><link rel="stylesheet" href="/style.css"><script defer src="/app.js"></script></head>
+<body>
+<header><strong class="logo"><svg width="38" height="38" viewBox="0 0 38 38" fill="none" stroke="white" stroke-width="3.4" stroke-linecap="round"><rect width="38" height="38" rx="12" fill="#6944ed" stroke="none"/><path d="M8 18v3m5.5-8v12M19 8v22m5.5-17v12M30 17v4"/></svg>Relay</strong><button id="guide"><i data-icon="help"></i> How it works</button></header>
+<main id="home">
+<section class="scene"><div class="badge"><span></span> LOCAL NETWORK</div><h1>Stay in sync.<br><em>Even offline.</em></h1><p>Team chat, live updates and file sharing<br>over your own hotspot.</p></section>
+<section class="entry"><form id="login">
+<h2>Team room</h2><p>Connect with your crew nearby.</p>
+<div class="switch"><button type="button" id="create" class="selected">Create room</button><button type="button" id="join">Join room</button></div>
+<label>Your name<input id="nickname" placeholder="e.g. Aarav" maxlength="28" required autocomplete="nickname"></label>
+<label><span id="label">Team name</span><input id="team" placeholder="e.g. Pixel Pioneers" maxlength="40" required></label>
+<button class="primary"><span id="action">Create room</span><i data-icon="arrow"></i></button>
+<small><i data-icon="wifi"></i>No internet or mobile data needed</small>
+</form></section></main>
+<main hidden id="room">
+<section class="panel"><div class="bar"><div><small id="status" role="status"></small><h2 id="title"></h2></div><button id="invite" class="primary"><i data-icon="plus"></i> Invite</button></div>
+<nav><button class="selected">Chat</button><button>Updates</button><button>Files</button></nav>
+<div id="feed" aria-live="polite"></div>
+<form id="compose"><input type="file" hidden id="file"><button type="button" id="attach" aria-label="Attach file" title="Attach file up to 10 MiB"><i data-icon="clip"></i></button><input maxlength="2000" required id="message" aria-label="Message" placeholder="Message your team…"><button class="primary" aria-label="Send"><i data-icon="send"></i></button></form>
+</section>
+<aside><div class="mini"><small>ROOM CODE</small><b id="code"></b></div><details open><summary id="count"></summary><div id="people"></div></details><button id="leave">Leave room</button></aside></main>
+<dialog id="modal"><button id="close" aria-label="Close">×</button>
+<section id="instructions"><h2>How it works</h2><ol>
+<li>Turn on a private hotspot or use a local router. Connect everyone to it, including the host laptop. Stay connected even if it says “No internet”.</li>
+<li>Open the Start Relay launcher for your laptop. Your browser opens automatically. Create a team room.</li>
+<li>Tap Invite. Teammates scan the QR or open the laptop’s network address and enter the code.</li>
+<li>Use Chat for conversation, Updates for announcements and Files for transfers. Keep the host awake.</li></ol>
+<p>Bluetooth option</p>On devices supporting a Bluetooth personal area network (PAN), pair in system settings and connect to that network. Choose its address under Invite. Relay uses the network provided by your device.
+<p>Use a trusted network</p>Traffic uses plain HTTP. Anyone with the code and network access can join. Rooms live in laptop memory and disappear on shutdown.</section>
+<section hidden id="sharing"><h2>Invite your team</h2><p>On the same network, scan to join.</p><div id="qr"></div><select aria-label="Host address" id="network"></select><input id="link" aria-label="Invite link" readonly><button class="primary" id="copy">Copy invite link</button></section></dialog>
+<div id="error" role="alert" hidden></div>
+</body></html>

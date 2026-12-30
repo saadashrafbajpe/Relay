@@ -1,0 +1,90 @@
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+body{margin:0;background:radial-gradient(ellipse at 20% 90%,#e8e2ff,transparent 60%),#f6f5fc;color:#211d39;font:16px Arial,sans-serif;min-height:100vh}
+header,main{width:min(1120px,92%);margin:auto;display:flex}
+header,.bar,button,small,.badge,.logo,i,#compose,nav,.switch{display:flex;align-items:center;gap:9px}
+header,.bar{justify-content:space-between}
+header{height:94px}
+.logo{font-size:29px;letter-spacing:-1.5px}
+button,input,select{font:inherit;color:inherit;border:none;border-radius:12px;background:none}
+button{cursor:pointer;font-weight:600;justify-content:center;font-size:15px;padding:13px 18px}
+button:hover{background:#ece8fd;color:#5a37d3}
+#guide{font-size:14px;padding:12px}
+main,.panel,aside,dialog{border-radius:30px;background:white;box-shadow:0 20px 70px #28115510;overflow:hidden}
+main{margin:clamp(8px,4vh,55px) auto 30px}
+.scene{width:55%;background:#241844 url(hills.svg) center bottom/cover;color:white;padding:55px 5%}
+.badge{font:bold 11px monospace;letter-spacing:1.5px;background:#ffffff13;border:1px solid #ffffff33;border-radius:24px;padding:9px 14px;width:fit-content}
+.badge span{background:#70f2c2;border-radius:100%;width:8px;height:8px;box-shadow:0 0 10px #6affbb}
+h1{font-size:clamp(46px,5.6vw,78px);letter-spacing:-.065em;line-height:.99;margin:32px 0 20px}
+em{font-family:Georgia,serif;color:#ffcca2;font-weight:400;letter-spacing:-.055em}
+.scene p{font-size:18px;color:#f7edff;line-height:1.5;margin:0}
+.entry{width:45%;padding:64px 5.4%}
+h2{font-size:34px;letter-spacing:-1.5px;margin:0;overflow-wrap:anywhere}
+p{color:#746f86;line-height:1.45;margin:8px 0 0}
+.switch{background:#f2f1f8;border-radius:14px;padding:5px;margin:32px 0;gap:2px}
+.switch button{flex:1;padding:12px 4px;color:#726d84;font-size:14px}
+.switch .selected{background:white;box-shadow:0 2px 5px #2316491c;color:#633ee2}
+label{display:block;font-weight:bold;font-size:14px;margin:22px 0}
+input,select{font-size:16px;font-weight:400;border:1px solid #dedbe9;width:100%;padding:16px;margin-top:10px;min-width:0}
+input::placeholder{color:#9895aa}
+:focus-visible{outline:3px solid #b099ff}
+.primary{background:#6944ed;color:white;padding:17px;box-shadow:0 6px 15px #6443ef25}
+.primary:hover{background:#5031c4;color:white}
+.primary:disabled{opacity:.6}
+#login .primary,#copy{width:100%;margin-top:30px}
+small{font-size:13px;color:#746f86}
+#login small{justify-content:center;margin-top:22px}
+dialog{border:none;padding:34px;color:inherit;width:min(430px,94%);overflow:auto;line-height:1.48}
+dialog::backdrop{background:#1b153b88}
+dialog p{font-weight:bold;color:#4f35aa;margin:18px 0 6px}
+ol{padding-left:19px}li{margin-bottom:10px}
+#close{float:right;font-size:24px;padding:4px 10px}
+#qr{width:220px;max-width:100%;margin:auto}
+#error{position:fixed;bottom:24px;left:50%;transform:translateX(-50%);background:#211d39;color:white;border-radius:12px;padding:14px 22px;width:max-content;max-width:94%;z-index:3}
+#room{gap:24px;background:none;box-shadow:none;overflow:visible;height:calc(100dvh - 165px);min-height:450px}
+.panel,aside{display:flex;flex-direction:column}
+.panel{flex:1;min-width:0}
+.bar{padding:26px 28px 10px}
+#status{color:#247760;font-weight:bold;margin-bottom:6px}
+#title{font-size:27px}
+nav{padding:0 18px;border-bottom:1px solid #eee}
+nav button{border-radius:0;border-bottom:3px solid transparent;color:#77718a}
+nav .selected{color:#6640df;border-color:currentColor}
+#feed,#people{overflow:auto;overflow-wrap:anywhere}
+#feed{flex:1;padding:12px 26px}
+#feed>p{text-align:center;padding:60px 8px}
+article{margin:18px 0;line-height:1.45;white-space:pre-wrap}
+article small{font-weight:bold;color:#5337b7;margin-bottom:5px;flex-wrap:wrap}
+time{color:#89849b;font-weight:400;font-size:12px}
+article button,.announcement{padding:14px;background:#f2efff;width:fit-content;border-radius:14px;text-align:left;max-width:100%}
+.announcement{background:#fff3df;width:100%}
+#compose{margin:14px;border:1px solid #dedbe9;border-radius:18px;padding:6px;gap:4px}
+#compose input{margin:0;border:0;padding:12px 3px}
+#compose button{padding:13px}
+aside{width:270px}
+.mini{background:url(hills.svg) center 57%/cover;padding:25px;color:white;text-shadow:0 1px 5px #211d39}
+.mini small{color:white;font-weight:bold;letter-spacing:2px}
+.mini b{display:block;letter-spacing:3px;font: bold 26px monospace;margin-top:10px}
+details{padding:22px;overflow:auto}summary{cursor:pointer;font-weight:bold}
+#people div{padding:8px 0}#people div:before{content:"●";color:#34bd91;margin-right:10px}
+#leave{margin:auto 12px 12px;color:#ad3851}
+@media(max-width:900px){
+.scene{width:50%;padding:44px 4%;background-position:62% bottom}.scene p{font-size:16px}.entry{width:50%;padding:46px 4%}aside{width:215px}
+}
+@media(max-width:720px){
+header{height:66px}.logo{font-size:24px}.logo svg{width:32px}
+main{display:block;margin-top:4px;border-radius:22px}
+.scene,.entry{width:100%}.scene{padding:24px;height:244px;background-size:100% 100%;background-position:center;background-image:linear-gradient(100deg,#211745aa,transparent 85%),url(hills.svg)}
+.badge{font-size:9px;padding:6px 10px}h1{font-size:43px;margin:16px 0 10px}.scene p{font-size:14px;text-shadow:0 1px 5px #211d39}
+.entry{padding:25px}h2{font-size:27px}.switch,label{margin:18px 0}#login .primary{margin-top:18px}
+#room{display:flex;flex-direction:column-reverse;height:calc(100dvh - 82px);gap:8px;margin-bottom:8px}
+aside{width:100%;display:grid;grid-template-columns:1fr auto auto;align-items:center;border-radius:16px;max-height:145px;overflow:auto}
+.mini{padding:12px;background:#573fa7}.mini small{font-size:9px}.mini b{font-size:15px;margin-top:4px;letter-spacing:1px}
+details{padding:9px;font-size:13px}#leave{margin:0;font-size:12px;padding:10px}
+.panel{border-radius:18px}.bar{padding:14px 15px 6px}#title{font-size:21px}#invite{padding:11px}
+nav{justify-content:space-around;padding:0}nav button{padding:12px}
+#feed{padding:6px 16px}#compose{margin:8px}
+}
+.announcement button{background:white;color:#5634b6;padding:10px 16px;margin:12px 0 4px}
+.announcement button:disabled{color:#22715f;cursor:default}
+.announcement small:last-child{margin:8px 0 0}
